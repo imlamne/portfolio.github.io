@@ -1,0 +1,238 @@
+/* ═══════════════════════════════════════════════
+   SCREEN-LOADING.CSS — Neon Mysterious Aesthetic
+═══════════════════════════════════════════════ */
+
+#screen-loading {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 60%, rgba(100, 0, 180, 0.35) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 30% at 20% 80%, rgba(0, 240, 255, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 80% 20%, rgba(200, 0, 255, 0.12) 0%, transparent 60%),
+    var(--bg-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* ── Matrix Canvas ── */
+#matrix-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  opacity: 0.5;
+}
+
+/* ── Nebula overlay — layered neon fog ── */
+.nebula-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 55%, rgba(80, 0, 140, 0.28) 0%, transparent 70%),
+    radial-gradient(ellipse 25% 20% at 30% 40%, rgba(0, 200, 255, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 25% 20% at 70% 40%, rgba(180, 0, 255, 0.1) 0%, transparent 60%);
+  animation: nebula-breathe 6s ease-in-out infinite;
+}
+
+@keyframes nebula-breathe {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* ── Floating star particles (CSS only) ── */
+#screen-loading::before,
+#screen-loading::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(200, 180, 255, 0.7);
+  box-shadow:
+    120px 80px rgba(0, 240, 255, 0.6),
+    250px 40px rgba(200, 0, 255, 0.5),
+    380px 120px rgba(0, 240, 255, 0.4),
+    600px 60px rgba(200, 0, 255, 0.5),
+    800px 150px rgba(0, 240, 255, 0.3),
+    1100px 80px rgba(200, 0, 255, 0.4),
+    1300px 200px rgba(0, 240, 255, 0.5),
+    180px 300px rgba(200, 0, 255, 0.3),
+    450px 250px rgba(0, 240, 255, 0.4),
+    750px 320px rgba(200, 0, 255, 0.5),
+    1000px 280px rgba(0, 240, 255, 0.3),
+    60px 500px rgba(200, 0, 255, 0.4),
+    900px 480px rgba(0, 240, 255, 0.5),
+    1200px 420px rgba(200, 0, 255, 0.3);
+  z-index: 1;
+  pointer-events: none;
+  animation: star-twinkle 3s ease-in-out infinite alternate;
+}
+
+#screen-loading::after {
+  background: rgba(180, 160, 255, 0.5);
+  box-shadow:
+    90px 180px rgba(200, 0, 255, 0.5),
+    300px 90px rgba(0, 240, 255, 0.4),
+    480px 210px rgba(200, 0, 255, 0.5),
+    680px 150px rgba(0, 240, 255, 0.3),
+    850px 220px rgba(200, 0, 255, 0.4),
+    1050px 100px rgba(0, 240, 255, 0.5),
+    200px 400px rgba(200, 0, 255, 0.3),
+    550px 380px rgba(0, 240, 255, 0.4),
+    820px 450px rgba(200, 0, 255, 0.5),
+    1150px 350px rgba(0, 240, 255, 0.3);
+  animation-delay: 1.5s;
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+/* ── Cocoon Stage ── */
+.cocoon-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ── Individual Cocoon ── */
+.cocoon {
+  position: absolute;
+  background: linear-gradient(
+    160deg,
+    rgba(220, 235, 255, 0.88) 0%,
+    rgba(180, 200, 240, 0.78) 100%
+  );
+  border: 2px solid rgba(140, 100, 255, 0.35);
+  box-shadow:
+    inset 0 6px 18px rgba(255,255,255,0.4),
+    0 4px 20px rgba(80, 0, 160, 0.25);
+  /* Hand-drawn wobble via irregular border-radius */
+  border-radius: 48% 52% 55% 45% / 50% 48% 52% 50%;
+}
+
+/* ── Glowing Cocoon ── */
+.cocoon-glow {
+  background: linear-gradient(
+    150deg,
+    rgba(200, 230, 255, 0.92) 0%,
+    rgba(160, 210, 255, 0.85) 100%
+  );
+  border: 2px solid rgba(0, 240, 255, 0.75);
+  box-shadow:
+    0 0 20px rgba(0, 240, 255, 0.65),
+    0 0 50px rgba(0, 240, 255, 0.35),
+    0 0 100px rgba(120, 0, 255, 0.2),
+    inset 0 0 22px rgba(0, 240, 255, 0.32);
+  pointer-events: all;
+  cursor: pointer;
+  z-index: 10;
+  animation: cocoon-pulse 2.4s ease-in-out infinite;
+}
+
+.cocoon-glow:hover {
+  box-shadow:
+    0 0 28px rgba(0, 240, 255, 0.9),
+    0 0 70px rgba(0, 240, 255, 0.55),
+    0 0 140px rgba(120, 0, 255, 0.35),
+    inset 0 0 30px rgba(0, 240, 255, 0.45);
+  transform: rotate(-8deg) scale(1.06) !important;
+}
+
+.cocoon-inner-glow {
+  position: absolute;
+  inset: 14%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 240, 255, 0.65) 0%, rgba(80, 0, 200, 0.2) 60%, transparent 100%);
+  animation: inner-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes cocoon-pulse {
+  0%, 100% {
+    box-shadow:
+      0 0 20px rgba(0, 240, 255, 0.65),
+      0 0 50px rgba(0, 240, 255, 0.35),
+      0 0 100px rgba(120, 0, 255, 0.2),
+      inset 0 0 22px rgba(0, 240, 255, 0.32);
+  }
+  50% {
+    box-shadow:
+      0 0 34px rgba(0, 240, 255, 0.95),
+      0 0 80px rgba(0, 240, 255, 0.6),
+      0 0 160px rgba(120, 0, 255, 0.38),
+      inset 0 0 38px rgba(0, 240, 255, 0.55);
+  }
+}
+
+@keyframes inner-breathe {
+  0%, 100% { opacity: 0.6; transform: scale(0.93); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ── Start Prompt ── */
+.start-prompt {
+  position: fixed;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.start-arrow {
+  width: 32px;
+  height: 52px;
+  animation: arrow-bounce 1.4s ease-in-out infinite;
+}
+
+.start-arrow svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.9));
+}
+
+.start-text {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  color: var(--blue-glow);
+  letter-spacing: 0.05em;
+  text-shadow:
+    0 0 14px rgba(0, 240, 255, 0.95),
+    0 0 35px rgba(0, 240, 255, 0.55),
+    0 0 60px rgba(120, 0, 255, 0.35);
+  animation: text-flicker 4s ease-in-out infinite;
+}
+
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+@keyframes text-flicker {
+  0%, 85%, 100% { opacity: 1; }
+  88% { opacity: 0.55; }
+  91% { opacity: 1; }
+  95% { opacity: 0.7; }
+}
+
+/* ── Burst Particles ── */
+#burst-container {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.burst-particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+}
+

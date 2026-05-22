@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lenna Nguyen — Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Three.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+  <!-- Howler.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/screen-loading.css" />
+  <link rel="stylesheet" href="css/screen-about.css" />
+</head>
+<body>
+
+  <!-- Three.js butterfly canvas — always fixed, pointer-events none -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- About screen data-stream canvas — fixed, low opacity, pointer-events none -->
+  <canvas id="about-data-canvas"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 1: LOADING / INTRO
+  ══════════════════════════════════════════ -->
+  <div id="screen-loading" class="screen">
+    <canvas id="matrix-canvas"></canvas>
+    <div class="nebula-overlay"></div>
+
+
+    <div class="cocoon-stage">
+      <div class="cocoon" style="width:70px;height:120px;left:40%;top:52%;transform:rotate(-25deg)"></div>
+      <div class="cocoon" style="width:55px;height:95px;left:47%;top:58%;transform:rotate(10deg)"></div>
+      <div class="cocoon" style="width:80px;height:130px;left:55%;top:50%;transform:rotate(30deg)"></div>
+      <div class="cocoon" style="width:60px;height:100px;left:35%;top:60%;transform:rotate(-10deg)"></div>
+      <div class="cocoon" style="width:65px;height:110px;left:60%;top:56%;transform:rotate(-20deg)"></div>
+      <div class="cocoon" style="width:50px;height:88px;left:43%;top:65%;transform:rotate(15deg)"></div>
+      <div class="cocoon" style="width:75px;height:118px;left:52%;top:44%;transform:rotate(-5deg)"></div>
+      <div class="cocoon" style="width:58px;height:92px;left:63%;top:62%;transform:rotate(22deg)"></div>
+
+      <div class="cocoon cocoon-glow" id="cocoon-main"
+           style="width:78px;height:128px;left:48%;top:46%;transform:rotate(-8deg)">
+        <div class="cocoon-inner-glow"></div>
+      </div>
+    </div>
+
+    <div class="start-prompt" id="start-prompt">
+      <div class="start-arrow">
+        <svg viewBox="0 0 40 60" fill="none">
+          <path d="M20 4 Q22 20 18 36 L12 30 M18 36 L26 30"
+                stroke="#00f0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="start-text">Click me to start</span>
+    </div>
+
+    <div id="burst-container"></div>
+  </div>
+
+
+  <!-- ══════════════════════════════════════════
+       SCREEN 2: ABOUT ME + EXPERIENCE
+  ══════════════════════════════════════════ -->
+  <div id="screen-about" class="screen">
+
+    <div id="petal-floaters"></div>
+
+    <!-- ── HERO: About + Blossom ── -->
+    <div class="about-layout" id="about-top">
+
+      <div class="about-left">
+        <div class="name-block">
+          <p class="name-greeting">Hello, I'm</p>
+          <h1 class="name-main">Thanh Lam<br /><span class="name-aka">(Lenna)</span> Nguyen</h1>
+        </div>
+
+        <div class="summary-block">
+          <p>I started my career writing code. For three years as a <mark class="kw kw-tech">backend engineer</mark>, I learned <mark class="kw kw-question">how</mark> systems are built — the logic, the constraints, the invisible architecture behind every <mark class="kw kw-dest">product</mark> people use without thinking.</p>
+          <p>But somewhere along the way, I realized I was more interested in the <mark class="kw kw-question">why</mark> than the <mark class="kw kw-question">how</mark>. <mark class="kw kw-question">Why</mark> do users behave a certain way? <mark class="kw kw-question">Why</mark> does one workflow reduce friction while another creates it? <mark class="kw kw-question">Why</mark> does <mark class="kw kw-dest">data</mark> tell a different story than the person presenting it?</p>
+          <p>That curiosity led me toward <mark class="kw kw-dest">product</mark> thinking, then toward <mark class="kw kw-dest">data</mark> — and eventually toward something I believe sits at the intersection of both: understanding people through evidence, not assumption.</p>
+          <p>My path is deliberate. In the near term, I'm building toward <mark class="kw kw-dest">data analysis</mark> — turning behavioral signals and operational patterns into decisions that actually move products forward. Long-term, I'm drawn to the human side of that work: using data-informed insight to support people in understanding themselves and making better choices — the foundation of what good <mark class="kw kw-vision">coaching</mark> is.</p>
+          <p>I'm not someone who stumbled into this direction. I'm someone who traced it — from systems, to products, to <mark class="kw kw-vision">people</mark> — and found a thread worth following.</p>
+        </div>
+
+        <div class="links-block">
+          <a href="https://www.linkedin.com/in/thanhlam-fpt/" target="_blank" rel="noopener" class="linkedin-badge">
+            <svg class="linkedin-icon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+            </svg>
+            thanhlamnguyen
+          </a>
+        </div>
+      </div>
+
+      <div class="about-right">
+
+        <!-- Tagline above blossom -->
+        <div class="blossom-tagline">
+          <p class="tagline-main">NOT A JOB TITLE. A DIRECTION</p>
+          <p class="tagline-sub">
+            <svg class="tagline-arrow-svg" viewBox="0 0 24 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="12" y1="0" x2="12" y2="28" stroke="#ff80b0" stroke-width="2.5" stroke-linecap="round"/>
+              <polyline points="5,20 12,30 19,20" stroke="#ff80b0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            </svg>
+            Click to explore
+          </p>
+        </div>
+
+        <div class="blossom-wrapper" id="blossom-wrapper">
+
+          <svg id="cherry-blossom" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" overflow="visible">
+
+            <!-- Petals (shapes only — no text inside) -->
+            <g class="petal-group" data-petal="0" transform="translate(250,250) rotate(-72)">
+              <ellipse class="petal-shape" cx="0" cy="-120" rx="62" ry="108" fill="#FFB7C5" stroke="#c9526e" stroke-width="4"/>
+              <ellipse cx="-18" cy="-148" rx="16" ry="28" fill="rgba(255,255,255,0.38)" transform="rotate(10)"/>
+            </g>
+            <g class="petal-group" data-petal="1" transform="translate(250,250) rotate(-36)">
+              <ellipse class="petal-shape" cx="0" cy="-120" rx="62" ry="108" fill="#F9BDD4" stroke="#c9526e" stroke-width="4"/>
+              <ellipse cx="-18" cy="-148" rx="16" ry="28" fill="rgba(255,255,255,0.38)" transform="rotate(10)"/>
+            </g>
+            <g class="petal-group" data-petal="2" transform="translate(250,250) rotate(36)">
+              <ellipse class="petal-shape" cx="0" cy="-120" rx="62" ry="108" fill="#FFCCD5" stroke="#c9526e" stroke-width="4"/>
+              <ellipse cx="-18" cy="-148" rx="16" ry="28" fill="rgba(255,255,255,0.38)" transform="rotate(10)"/>
+            </g>
+            <g class="petal-group" data-petal="3" transform="translate(250,250) rotate(108)">
+              <ellipse class="petal-shape" cx="0" cy="-120" rx="62" ry="108" fill="#F4B3C6" stroke="#c9526e" stroke-width="4"/>
+              <ellipse cx="-18" cy="-148" rx="16" ry="28" fill="rgba(255,255,255,0.38)" transform="rotate(10)"/>
+            </g>
+            <g class="petal-group" data-petal="4" transform="translate(250,250) rotate(180)">
+              <ellipse class="petal-shape" cx="0" cy="-120" rx="62" ry="108" fill="#FFC2D4" stroke="#c9526e" stroke-width="4"/>
+              <ellipse cx="-18" cy="-148" rx="16" ry="28" fill="rgba(255,255,255,0.38)" transform="rotate(10)"/>
+            </g>
+
+            <!-- Center -->
+            <circle class="flower-center" cx="250" cy="250" r="48" fill="#FFE566" stroke="#c9860a" stroke-width="4"/>
+            <circle cx="250" cy="250" r="26" fill="#FFD700" opacity="0.55"/>
+            <circle cx="240" cy="242" r="5"   fill="#c9860a" opacity="0.65"/>
+            <circle cx="254" cy="238" r="3.5" fill="#c9860a" opacity="0.65"/>
+            <circle cx="263" cy="250" r="4.5" fill="#c9860a" opacity="0.65"/>
+            <circle cx="245" cy="260" r="3.5" fill="#c9860a" opacity="0.65"/>
+            <circle cx="259" cy="260" r="4"   fill="#c9860a" opacity="0.65"/>
+
+            <!-- ── LABEL PILLS — horizontal, separate layer ── -->
+            <!-- Complementary color palette: pink petals × contrasting cool/warm tones -->
+            <g class="petal-labels-layer">
+
+              <!-- 0: Backend Dev — CYAN (complement of warm pink) -->
+              <g class="petal-label-group" data-label="0">
+                <rect class="label-pill label-pill-0" x="63" y="196" width="128" height="38" rx="19"/>
+                <text class="label-text label-text-0" x="127" y="222">Backend Dev</text>
+              </g>
+
+              <!-- 1: Data Analysis — MINT GREEN (triadic) -->
+              <g class="petal-label-group" data-label="1">
+                <rect class="label-pill label-pill-1" x="108" y="128" width="134" height="38" rx="19"/>
+                <text class="label-text label-text-1" x="175" y="154">Data Analysis</text>
+              </g>
+
+              <!-- 2: Product Owner — GOLD (split-complementary) -->
+              <g class="petal-label-group" data-label="2">
+                <rect class="label-pill label-pill-2" x="256" y="128" width="140" height="38" rx="19"/>
+                <text class="label-text label-text-2" x="326" y="154">Product Owner</text>
+              </g>
+
+              <!-- 3: AI & Tech — VIOLET (analogous cool) -->
+              <g class="petal-label-group" data-label="3">
+                <rect class="label-pill label-pill-3" x="308" y="272" width="110" height="38" rx="19"/>
+                <text class="label-text label-text-3" x="363" y="298">AI &amp; Tech</text>
+              </g>
+
+              <!-- 4: My Journey — CORAL/ORANGE (warm complement) -->
+              <g class="petal-label-group" data-label="4">
+                <rect class="label-pill label-pill-4" x="182" y="362" width="138" height="38" rx="19"/>
+                <text class="label-text label-text-4" x="251" y="388">My Journey</text>
+              </g>
+
+            </g>
+          </svg>
+
+        </div>
+      </div>
+    </div><!-- /about-layout -->
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span>Experience</span>
+      <div class="scroll-chevron">↓</div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         EXPERIENCE SECTION (scrollable)
+    ══════════════════════════════════════ -->
+    <div class="exp-wrapper" id="experience">
+
+      <!-- Sticky sidebar -->
+      <aside class="exp-sidebar">
+        <nav class="exp-nav" id="exp-nav">
+          <a href="#about-top"   class="exp-nav-link" data-target="about-top">About</a>
+          <a href="#experience"  class="exp-nav-link active" data-target="experience">Experience</a>
+          <a href="#edu-section" class="exp-nav-link" data-target="edu-section">Education</a>
+        </nav>
+        <a href="https://www.linkedin.com/in/thanhlam-fpt/" target="_blank" class="exp-resume-link">
+          View Full Profile ↗
+        </a>
+      </aside>
+
+      <!-- Main scrollable content -->
+      <main class="exp-content">
+
+        <!-- ── EXPERIENCE ── -->
+        <section class="exp-section" id="exp-jobs">
+          <h2 class="exp-section-title">Experience</h2>
+
+          <!-- VT Media -->
+          <article class="exp-entry">
+            <div class="exp-date"><span class="exp-date-glow">Oct 2025 — Present</span></div>
+            <div class="exp-details">
+              <h3 class="exp-job-title">AI Content Operations &amp; Product Coordination</h3>
+              <p class="exp-company">
+                VT Media Technology &amp; Communications JSC
+                <span class="exp-type">Full-time</span>
+              </p>
+              <ul class="exp-bullets">
+                <li>Led a <strong class="exp-num">3-person team</strong> producing AI-assisted content across digital platforms; managed task allocation, onboarding flow, and operational processes.</li>
+                <li>Analyzed platform performance, audience behavior, and content data to support content-direction planning and workflow optimization.</li>
+                <li>Wrote user stories and collaborated with developers to align business needs with technical implementation; proposed and tested internal tool improvements.</li>
+              </ul>
+              <div class="exp-tags">
+                <span class="exp-tag">AI Tools</span>
+                <span class="exp-tag">Product Coordination</span>
+                <span class="exp-tag">Content Strategy</span>
+                <span class="exp-tag">Data Analysis</span>
+                <span class="exp-tag">User Stories</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- LocaMate -->
+          <article class="exp-entry">
+            <div class="exp-date"><span class="exp-date-glow">Sep — Dec 2025</span></div>
+            <div class="exp-details">
+              <h3 class="exp-job-title">Product Owner / Backend Lead</h3>
+              <p class="exp-company">
+                LocaMate — Intelligent Location Management Platform
+                <span class="exp-type exp-type-side">Side Project</span>
+              </p>
+              <ul class="exp-bullets">
+                <li>Defined core product flows: real-time location tracking, geofence management, location-history recording, and event-driven status handling.</li>
+                <li>Researched gaps in existing location-tracking solutions; identified opportunities in safe-zone management and location-based automation.</li>
+                <li>Coordinated product requirements and backend implementation across the full development cycle; collaborated on event-processing logic and automated action triggers.</li>
+              </ul>
+              <div class="exp-tags">
+                <span class="exp-tag">Product Owner</span>
+                <span class="exp-tag">Backend</span>
+                <span class="exp-tag">Golang</span>
+                <span class="exp-tag">Location APIs</span>
+                <span class="exp-tag">Agile</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- VTI -->
+          <article class="exp-entry">
+            <div class="exp-date"><span class="exp-date-glow">Nov 2021 — Dec 2024</span></div>
+            <div class="exp-details">
+              <h3 class="exp-job-title">Backend Developer</h3>
+              <p class="exp-company">
+                VTI Corporation
+                <span class="exp-type">Full-time</span>
+              </p>
+              <ul class="exp-bullets">
+                <li>Built backend services and workflow automation for enterprise systems across <strong class="exp-num">3+ domains</strong>: finance, building management, and construction.</li>
+                <li>Participated in feature refinement and roadmap discussions with PMs and business stakeholders; translated business requirements into structured development tasks.</li>
+                <li>Contributed to operational data flows, reporting logic, and internal prototype development across a <strong class="exp-num">3-year</strong> tenure.</li>
+              </ul>
+              <div class="exp-tags">
+                <span class="exp-tag">Golang</span>
+                <span class="exp-tag">Java</span>
+                <span class="exp-tag">SQL</span>
+                <span class="exp-tag">RabbitMQ</span>
+                <span class="exp-tag">Redis</span>
+                <span class="exp-tag">Microservices</span>
+                <span class="exp-tag">RESTful APIs</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- ── EDUCATION ── -->
+        <section class="exp-section" id="edu-section">
+          <h2 class="exp-section-title">Education</h2>
+
+          <article class="exp-entry">
+            <div class="exp-date"><span class="exp-date-glow">Sep 2019 — Dec 2025</span></div>
+            <div class="exp-details">
+              <h3 class="exp-job-title">Bachelor of Software Engineering</h3>
+              <p class="exp-company">FPT University · Hanoi, Vietnam</p>
+              <ul class="exp-bullets">
+                <li><strong class="exp-num">Full-Tuition</strong> Scholarship Recipient</li>
+                <li><strong class="exp-num">Top 3</strong> scholarship recipient in the On-the-Job Training Korean Bridge Engineer Program.</li>
+              </ul>
+              <div class="exp-tags">
+                <span class="exp-tag">Software Engineering</span>
+                <span class="exp-tag">Full-Tuition Scholar</span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Footer -->
+        <footer class="exp-footer">
+          <p>Designed &amp; built with ♥ by Lenna Nguyen · 2025</p>
+        </footer>
+
+      </main>
+    </div><!-- /exp-wrapper -->
+
+    <!-- Petal Detail Modal -->
+    <div id="petal-modal" class="petal-modal" aria-hidden="true">
+      <div class="petal-modal-card">
+        <button class="petal-modal-close" id="petal-modal-close" aria-label="Close">✕</button>
+        <div class="petal-modal-icon"></div>
+        <h2 class="petal-modal-title"></h2>
+        <p class="petal-modal-subtitle"></p>
+        <div class="petal-modal-body"></div>
+        <div class="petal-modal-tags"></div>
+      </div>
+    </div>
+
+    <!-- Audio toggle -->
+    <button id="audio-toggle" class="audio-toggle" aria-label="Toggle music">
+      <svg id="audio-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      </svg>
+      <svg id="audio-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+
+  </div><!-- /screen-about -->
+
+  <!-- Scripts -->
+  <script src="js/matrix-rain.js"></script>
+  <script src="js/cocoon.js"></script>
+  <script src="js/butterfly.js"></script>
+  <script src="js/butterfly-three.js"></script>
+  <script src="js/cherry-blossom.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+/* ═══════════════════════════════════════════════
+   MAIN.CSS — Reset, Custom Properties, Base
+═══════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* Neon palette */
+  --blue-glow:    #00f0ff;
+  --blue-mid:     #0095b8;
+  --purple-neon:  #c040ff;
+  --violet-neon:  #8a00ff;
+  --pink-neon:    #ff3cac;
+  --teal-neon:    #00e8c8;
+
+  /* Cherry blossom */
+  --pink-petal:   #FFB7C5;
+  --pink-dark:    #c9526e;
+  --pink-light:   #FFF0F3;
+
+  /* Backgrounds */
+  --bg-dark:      #07011a;   /* deep violet-black (loading screen) */
+  --bg-about:     #080120;   /* deep violet-black (about screen — similar neon vibe) */
+
+  /* Text — light for dark bg */
+  --text-dark:    #f0eaff;
+  --text-mid:     #cdc0ee;
+  --text-muted:   #9980cc;
+
+  /* Fonts */
+  --font-display: 'Caveat', cursive;
+  --font-body:    'Nunito', sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+/* ── Screens ── */
+.screen {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--blue-glow), var(--purple-neon));
+  border-radius: 3px;
+}
+
+/* ── Selection ── */
+::selection {
+  background: rgba(192, 64, 255, 0.28);
+  color: #fff;
+}
